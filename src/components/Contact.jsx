@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { FiSend } from 'react-icons/fi';
 import AnimatedSection from './AnimatedSection';
 import SectionHeading from './SectionHeading';
-import ServiceAreaMap from './ServiceAreaMap';
+import ServiceAreaMap from './LazyServiceAreaMap';
 import { contactDetails, serviceAreas } from '../data/siteContent';
 import { submitLead } from '../api/client';
 

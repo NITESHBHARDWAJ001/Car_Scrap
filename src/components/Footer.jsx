@@ -1,6 +1,6 @@
 import { Link } from 'react-scroll';
 import { footerColumns, socialLinks } from '../data/siteContent';
-import logoMark from '../assets/images/logo.svg';
+import logoMark from '../assets/images/logo.png';
 
 export default function Footer() {
   return (

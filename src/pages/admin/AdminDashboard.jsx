@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { FiLogOut, FiRefreshCw, FiPhone, FiMail, FiMapPin, FiSearch, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { useAuth } from '../../context/AuthContext';
 import { fetchLeads, updateLeadStatus } from '../../api/client';
-import logoMark from '../../assets/images/logo.svg';
+import logoMark from '../../assets/images/logo.png';
 
 const STATUS_STYLES = {
   Pending: 'bg-amber-50 text-amber-700 border-amber-200',

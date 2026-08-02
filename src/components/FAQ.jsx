@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FiChevronDown } from 'react-icons/fi';
 import AnimatedSection from './AnimatedSection';
@@ -7,6 +7,26 @@ import { faqs } from '../data/siteContent';
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(0);
+
+  // Keeps the FAQPage rich-result schema in sync with the visible FAQ content automatically.
+  useEffect(() => {
+    const schema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    };
+
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(schema);
+    document.head.appendChild(script);
+
+    return () => document.head.removeChild(script);
+  }, []);
 
   return (
     <AnimatedSection id="faq" className="bg-slate-50" direction="up">

@@ -1,6 +1,6 @@
 import AnimatedSection from './AnimatedSection';
 import SectionHeading from './SectionHeading';
-import ServiceAreaMap from './ServiceAreaMap';
+import ServiceAreaMap from './LazyServiceAreaMap';
 import { serviceAreas } from '../data/siteContent';
 
 export default function ServiceAreas() {

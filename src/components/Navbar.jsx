@@ -5,7 +5,7 @@ import { HiOutlineMenuAlt3, HiOutlineX } from 'react-icons/hi';
 import { FiPhoneCall } from 'react-icons/fi';
 import { navItems } from '../data/siteContent';
 import { cn } from '../utils/cn';
-import logoMark from '../assets/images/logo.svg';
+import logoMark from '../assets/images/logo.png';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);

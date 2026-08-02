@@ -3,7 +3,7 @@ import { useNavigate, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FiLock, FiUser, FiLogIn } from 'react-icons/fi';
 import { useAuth } from '../../context/AuthContext';
-import logoMark from '../../assets/images/logo.svg';
+import logoMark from '../../assets/images/logo.png';
 
 export default function AdminLogin() {
   const { login, isAuthenticated } = useAuth();
