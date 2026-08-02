@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://www.maplecash4cars.ca/sitemap.xml
+Sitemap: https://www.maplecash4cars.com/sitemap.xml
