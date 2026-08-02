@@ -4,13 +4,18 @@ import { motion } from 'framer-motion';
 import { FiSend } from 'react-icons/fi';
 import AnimatedSection from './AnimatedSection';
 import SectionHeading from './SectionHeading';
-import { contactDetails } from '../data/siteContent';
+import ServiceAreaMap from './ServiceAreaMap';
+import { contactDetails, serviceAreas } from '../data/siteContent';
+import { submitLead } from '../api/client';
+
+const cityOptions = [...serviceAreas.filter((area) => area !== 'Nearby Areas'), 'Other'];
 
 const defaultValues = {
   fullName: '',
   phone: '',
   email: '',
   city: '',
+  cityOther: '',
   vehicleMake: '',
   vehicleModel: '',
   vehicleYear: '',
@@ -22,19 +27,31 @@ const defaultValues = {
 
 export default function Contact() {
   const [successMessage, setSuccessMessage] = useState('');
+  const [submitError, setSubmitError] = useState('');
   const {
     register,
     handleSubmit,
     reset,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm({ defaultValues, mode: 'onTouched' });
 
+  const selectedCity = watch('city');
+
   const onSubmit = async (values) => {
     setSuccessMessage('');
-    await new Promise((resolve) => setTimeout(resolve, 1200));
-    console.log('Lead submitted', values);
-    reset(defaultValues);
-    setSuccessMessage('Thanks. Your request has been received and our team will contact you shortly.');
+    setSubmitError('');
+    try {
+      const { cityOther, ...rest } = values;
+      const city = values.city === 'Other' ? cityOther : values.city;
+      await submitLead({ ...rest, city });
+      reset(defaultValues);
+      setSuccessMessage('Thanks. Your request has been received and our team will contact you shortly.');
+    } catch (error) {
+      setSubmitError(
+        error?.response?.data?.message || 'Something went wrong while sending your request. Please try again.',
+      );
+    }
   };
 
   return (
@@ -82,13 +99,8 @@ export default function Contact() {
                   })}
                 </div>
 
-                <div className="mt-6 overflow-hidden rounded-[1.6rem] border border-slate-200 bg-gradient-to-br from-brand-sky to-white">
-                  <img
-                    src="https://upload.wikimedia.org/wikipedia/commons/3/33/BlankMap-Canada.svg"
-                    alt="Map of Canada"
-                    className="h-72 w-full object-contain p-6"
-                    loading="lazy"
-                  />
+                <div className="mt-6">
+                  <ServiceAreaMap height={288} />
                 </div>
               </div>
             </div>
@@ -116,8 +128,24 @@ export default function Contact() {
                       />
                     </Field>
                     <Field label="City" error={errors.city?.message}>
-                      <input {...register('city', { required: 'Please enter your city.' })} />
+                      <select {...register('city', { required: 'Please choose your city.' })}>
+                        <option value="">Select your city</option>
+                        {cityOptions.map((city) => (
+                          <option key={city} value={city}>
+                            {city}
+                          </option>
+                        ))}
+                      </select>
                     </Field>
+                    {selectedCity === 'Other' ? (
+                      <Field label="Enter Your City" error={errors.cityOther?.message}>
+                        <input
+                          {...register('cityOther', {
+                            required: selectedCity === 'Other' ? 'Please enter your city.' : false,
+                          })}
+                        />
+                      </Field>
+                    ) : null}
                     <Field label="Vehicle Make" error={errors.vehicleMake?.message}>
                       <input {...register('vehicleMake', { required: 'Please enter the vehicle make.' })} />
                     </Field>
@@ -179,6 +207,12 @@ export default function Contact() {
                   {successMessage ? (
                     <div className="rounded-2xl border border-brand-green/20 bg-brand-green/10 px-4 py-3 text-sm font-medium text-brand-green">
                       {successMessage}
+                    </div>
+                  ) : null}
+
+                  {submitError ? (
+                    <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-600">
+                      {submitError}
                     </div>
                   ) : null}
                 </form>

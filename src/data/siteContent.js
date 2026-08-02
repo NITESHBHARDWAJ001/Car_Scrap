@@ -190,6 +190,18 @@ export const serviceAreas = [
   'Nearby Areas',
 ];
 
+// City names here (minus "Nearby Areas") double as the Contact form's city dropdown options.
+export const serviceAreaLocations = [
+  { name: 'Toronto', lat: 43.6532, lng: -79.3832 },
+  { name: 'Mississauga', lat: 43.589, lng: -79.6441 },
+  { name: 'Brampton', lat: 43.7315, lng: -79.7624 },
+  { name: 'Hamilton', lat: 43.2557, lng: -79.8711 },
+  { name: 'Ottawa', lat: 45.4215, lng: -75.6972 },
+  { name: 'London', lat: 42.9849, lng: -81.2453 },
+  { name: 'Waterloo', lat: 43.4643, lng: -80.5204 },
+  { name: 'Kitchener', lat: 43.4516, lng: -80.4925 },
+];
+
 export const faqs = [
   {
     question: 'What kinds of vehicles do you buy?',

@@ -1,5 +1,6 @@
 import AnimatedSection from './AnimatedSection';
 import SectionHeading from './SectionHeading';
+import ServiceAreaMap from './ServiceAreaMap';
 import { serviceAreas } from '../data/siteContent';
 
 export default function ServiceAreas() {
@@ -23,19 +24,10 @@ export default function ServiceAreas() {
                 <div className="rounded-full bg-brand-sky px-4 py-2 text-sm font-semibold text-brand-blue">Ontario Focus</div>
               </div>
 
-              <div className="relative overflow-hidden rounded-[1.7rem] border border-slate-200 bg-gradient-to-br from-white to-brand-sky/50 p-4">
-                <img
-                  src="https://upload.wikimedia.org/wikipedia/commons/3/33/BlankMap-Canada.svg"
-                  alt="Map of Canada"
-                  className="h-[440px] w-full object-contain"
-                  loading="lazy"
-                />
-
-                <div className="absolute left-[18%] top-[34%] rounded-full bg-brand-green px-3 py-2 text-xs font-bold text-white shadow-premium">Toronto</div>
-                <div className="absolute left-[26%] top-[38%] rounded-full bg-brand-blue px-3 py-2 text-xs font-bold text-white shadow-premium">Hamilton</div>
-                <div className="absolute left-[30%] top-[46%] rounded-full bg-brand-navy px-3 py-2 text-xs font-bold text-white shadow-premium">Ottawa</div>
-                <div className="absolute right-[16%] top-[34%] rounded-full bg-white px-3 py-2 text-xs font-bold text-brand-navy shadow-premium">Canada Wide</div>
-              </div>
+              <ServiceAreaMap height={440} />
+              <p className="mt-3 text-center text-xs font-medium text-slate-400">
+                Tap a pin to see coverage details. Scroll normally &mdash; use the +/- controls to zoom the map.
+              </p>
             </div>
 
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-2">

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-scroll';
 import { FiArrowRight } from 'react-icons/fi';
 import AnimatedSection from './AnimatedSection';
 import SectionHeading from './SectionHeading';
@@ -53,12 +54,15 @@ export default function Services() {
                         Call Now
                         <FiArrowRight />
                       </a>
-                      <a
-                        href="#contact"
-                        className="inline-flex items-center gap-2 rounded-full border border-brand-green/20 bg-brand-green/10 px-6 py-3 text-sm font-semibold text-brand-green transition hover:bg-brand-green hover:text-white"
+                      <Link
+                        to="contact"
+                        smooth
+                        duration={700}
+                        offset={-88}
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-brand-green/20 bg-brand-green/10 px-6 py-3 text-sm font-semibold text-brand-green transition hover:bg-brand-green hover:text-white"
                       >
                         Get Quote
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </motion.article>
