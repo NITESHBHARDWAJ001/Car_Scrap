@@ -6,6 +6,7 @@ import { FiPhoneCall } from 'react-icons/fi';
 import { navItems } from '../data/siteContent';
 import { cn } from '../utils/cn';
 import logoMark from '../assets/images/logo.png';
+import { SITE } from '../data/site';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -61,7 +62,7 @@ export default function Navbar() {
 
           <div className="hidden items-center gap-3 lg:flex">
             <a
-              href="tel:+14165550198"
+              href={SITE.phoneHref}
               className="inline-flex items-center gap-2 rounded-full border border-brand-green/20 bg-brand-green/10 px-4 py-2.5 text-sm font-semibold text-brand-green transition hover:bg-brand-green hover:text-white"
             >
               <FiPhoneCall />
@@ -117,7 +118,7 @@ export default function Navbar() {
 
               <div className="flex gap-3">
                 <a
-                  href="tel:+14165550198"
+                  href={SITE.phoneHref}
                   className="flex-1 rounded-full bg-brand-green px-4 py-3 text-center text-sm font-semibold text-white shadow-premium"
                 >
                   Call Now

@@ -1,6 +1,16 @@
 import { lazy, Suspense } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
+import NotFound from './pages/NotFound';
+import CityPage from './pages/CityPage';
+import ServicePage from './pages/ServicePage';
+import GuidePage from './pages/GuidePage';
+import GuidesIndex from './pages/GuidesIndex';
+import StaticPage from './pages/StaticPage';
+import Seo from './components/Seo';
+import { guides } from './data/guides';
+import { staticPages } from './data/staticPages';
+import { servicePages } from './data/servicePages';
 import Navbar from './components/Navbar';
 import ScrollToTop from './components/ScrollToTop';
 import ProtectedRoute from './components/admin/ProtectedRoute';
@@ -25,8 +35,21 @@ function AdminFallback() {
 
 export default function App() {
   return (
+    <>
+    <Seo />
     <Routes>
       <Route path="/" element={<PublicSite />} />
+      <Route path="/cash-for-cars/:city" element={<CityPage />} />
+      <Route path="/guides" element={<GuidesIndex />} />
+      {guides.map((g) => (
+        <Route key={g.slug} path={`/guides/${g.slug}`} element={<GuidePage slug={g.slug} />} />
+      ))}
+      {staticPages.map((p) => (
+        <Route key={p.slug} path={`/${p.slug}`} element={<StaticPage slug={p.slug} />} />
+      ))}
+      {servicePages.map((service) => (
+        <Route key={service.slug} path={`/${service.slug}`} element={<ServicePage slug={service.slug} />} />
+      ))}
       <Route
         path="/admin/login"
         element={
@@ -45,7 +68,8 @@ export default function App() {
           </ProtectedRoute>
         }
       />
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
+    </>
   );
 }

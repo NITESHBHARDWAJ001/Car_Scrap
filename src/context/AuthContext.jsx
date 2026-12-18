@@ -6,9 +6,12 @@ const USER_KEY = 'maplecars_admin_user';
 
 const AuthContext = createContext(null);
 
+// localStorage does not exist while pre-rendering at build time.
+const readStorage = (key) => (typeof window === 'undefined' ? null : window.localStorage.getItem(key));
+
 export function AuthProvider({ children }) {
-  const [token, setToken] = useState(() => localStorage.getItem(TOKEN_KEY));
-  const [username, setUsername] = useState(() => localStorage.getItem(USER_KEY));
+  const [token, setToken] = useState(() => readStorage(TOKEN_KEY));
+  const [username, setUsername] = useState(() => readStorage(USER_KEY));
 
   const login = async (user, password) => {
     const data = await adminLogin(user, password);

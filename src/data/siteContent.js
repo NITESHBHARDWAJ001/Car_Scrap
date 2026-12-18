@@ -17,6 +17,8 @@ import {
   FaStar,
 } from 'react-icons/fa';
 import { FiClock, FiMapPin, FiArrowRight, FiTruck, FiDollarSign } from 'react-icons/fi';
+import { SITE } from './site';
+import { cities } from './locations';
 import { GiCarWheel, GiCash, GiTowTruck, GiRecycle } from 'react-icons/gi';
 
 export const navItems = [
@@ -89,60 +91,60 @@ export const services = [
   {
     title: 'Scrap Cars',
     description: 'Turn old, unwanted scrap cars into same-day cash with free towing anywhere in our service zones.',
-    image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80',
+    image: '/img/photo-1503376780353-7e6692767b70.webp',
   },
   {
     title: 'Junk Cars',
     description: 'We buy junk vehicles in any condition, even when repairs would cost more than the car is worth.',
-    image: 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=80',
+    image: '/img/photo-1494976388531-d1058494cdd8.webp',
   },
   {
     title: 'Old Cars',
     description: 'Older vehicles still have value. We assess the metal, components, and resale potential to maximize your payout.',
-    image: 'https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=1200&q=80',
+    image: '/img/photo-1550355291-bbee04a92027.webp',
   },
   {
     title: 'SUVs and Trucks',
     description: 'Heavier vehicles and work trucks are welcome, whether they are running, damaged, or totally dead.',
-    image: 'https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1200&q=80',
+    image: '/img/photo-1503736334956-4c8f8e92946d.webp',
   },
   {
     title: 'Accident Cars',
     description: 'Collision damage does not mean zero value. We make strong offers for accident and salvage vehicles.',
-    image: 'https://images.unsplash.com/photo-1508015322377-8e2d55f6d77e?auto=format&fit=crop&w=1200&q=80',
+    image: '/img/photo-1542362567-b07e54358753.webp',
   },
   {
     title: 'Flood and Broken Cars',
     description: 'Flood-damaged, non-starting, and mechanically broken cars are all accepted with no hassle.',
-    image: 'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1200&q=80',
+    image: '/img/photo-1563720223185-11003d516935.webp',
   },
 ];
 
 export const galleryItems = [
   {
-    image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80',
+    image: '/img/photo-1503376780353-7e6692767b70.webp',
     alt: 'Tow truck with a vehicle on a city street',
     tall: true,
   },
   {
-    image: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80',
+    image: '/img/photo-1492144534655-ae79c964c9d7.webp',
     alt: 'Happy customer receiving payment for their car',
   },
   {
-    image: 'https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=1200&q=80',
+    image: '/img/photo-1553440569-bcc63803a83d.webp',
     alt: 'Premium modern sedan ready for sale',
   },
   {
-    image: 'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=80',
+    image: '/img/photo-1542362567-b07e54358753.webp',
     alt: 'Scrap vehicle being loaded for recycling',
     wide: true,
   },
   {
-    image: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80',
+    image: '/img/photo-1511919884226-fd3cad34687c.webp',
     alt: 'Cash payment and vehicle sale paperwork',
   },
   {
-    image: 'https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1200&q=80',
+    image: '/img/photo-1489824904134-891ab64532f1.webp',
     alt: 'Canadian road with vehicle transport',
   },
 ];
@@ -178,29 +180,12 @@ export const testimonials = [
   },
 ];
 
-export const serviceAreas = [
-  'Toronto',
-  'Mississauga',
-  'Brampton',
-  'Hamilton',
-  'Ottawa',
-  'London',
-  'Waterloo',
-  'Kitchener',
-  'Nearby Areas',
-];
+// Derived from locations.js so city pages, the map, the footer and the quote form never drift apart.
+const pointCities = cities.filter((c) => c.type !== 'AdministrativeArea');
+export const serviceAreas = [...pointCities.map((c) => c.name), 'Nearby Areas'];
 
 // City names here (minus "Nearby Areas") double as the Contact form's city dropdown options.
-export const serviceAreaLocations = [
-  { name: 'Toronto', lat: 43.6532, lng: -79.3832 },
-  { name: 'Mississauga', lat: 43.589, lng: -79.6441 },
-  { name: 'Brampton', lat: 43.7315, lng: -79.7624 },
-  { name: 'Hamilton', lat: 43.2557, lng: -79.8711 },
-  { name: 'Ottawa', lat: 45.4215, lng: -75.6972 },
-  { name: 'London', lat: 42.9849, lng: -81.2453 },
-  { name: 'Waterloo', lat: 43.4643, lng: -80.5204 },
-  { name: 'Kitchener', lat: 43.4516, lng: -80.4925 },
-];
+export const serviceAreaLocations = pointCities.map((c) => ({ name: c.name, lat: c.lat, lng: c.lng }));
 
 export const faqs = [
   {
@@ -230,8 +215,8 @@ export const faqs = [
 ];
 
 export const contactDetails = [
-  { label: 'Phone', value: '+1 (416) 555-0198', icon: FaPhoneAlt, href: 'tel:+14165550198' },
-  { label: 'Email', value: 'quotes@maplecash4cars.com', icon: FaEnvelope, href: 'mailto:quotes@maplecash4cars.com' },
+  { label: 'Phone', value: SITE.phone, icon: FaPhoneAlt, href: SITE.phoneHref },
+  { label: 'Email', value: SITE.email, icon: FaEnvelope, href: `mailto:${SITE.email}` },
   { label: 'Location', value: 'Serving Ontario and nearby Canadian regions', icon: FaMapMarkerAlt },
   { label: 'Working Hours', value: 'Mon - Sun, 7:00 AM - 10:00 PM', icon: FaClock },
 ];

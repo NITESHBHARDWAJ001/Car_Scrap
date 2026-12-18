@@ -3,6 +3,7 @@ import { Link } from 'react-scroll';
 import { FaCheckCircle, FaRecycle, FaMoneyBillWave } from 'react-icons/fa';
 import { GiMapleLeaf } from 'react-icons/gi';
 import { heroTrustItems, heroFeatureCards } from '../data/siteContent';
+import { SITE } from '../data/site';
 
 const headlineWords = ['Instant Cash', 'For Your Scrap Car'];
 
@@ -50,7 +51,7 @@ export default function Hero() {
                 Get Free Quote
               </Link>
               <a
-                href="tel:+14165550198"
+                href={SITE.phoneHref}
                 className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-7 py-4 text-base font-semibold text-white backdrop-blur-xl transition hover:bg-white/15"
               >
                 Call Now
@@ -85,8 +86,8 @@ export default function Hero() {
                   className="relative overflow-hidden rounded-[1.8rem] border border-white/15 bg-slate-900/40 p-4 shadow-premium sm:row-span-2"
                 >
                   <img
-                    src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-                    alt="Tow truck carrying a car"
+                    src="/img/photo-1503376780353-7e6692767b70.webp"
+                    alt="Tow truck carrying a scrap car for cash pickup in Ontario" fetchPriority="high"
                     className="h-full min-h-[320px] w-full rounded-[1.4rem] object-cover"
                     loading="eager"
                   />
@@ -102,8 +103,8 @@ export default function Hero() {
                   className="overflow-hidden rounded-[1.8rem] border border-white/15 bg-white/10 p-3 shadow-premium"
                 >
                   <img
-                    src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=1200&q=80"
-                    alt="Modern sedan"
+                    src="/img/photo-1553440569-bcc63803a83d.webp"
+                    alt="Used sedan bought for cash by MapleCash4Cars"
                     className="h-52 w-full rounded-[1.3rem] object-cover"
                     loading="eager"
                   />
@@ -115,8 +116,8 @@ export default function Hero() {
                   className="overflow-hidden rounded-[1.8rem] border border-white/15 bg-white/10 p-3 shadow-premium"
                 >
                   <img
-                    src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1200&q=80"
-                    alt="SUV ready for scrap purchase"
+                    src="/img/photo-1503736334956-4c8f8e92946d.webp"
+                    alt="SUV ready for scrap car purchase and free towing"
                     className="h-52 w-full rounded-[1.3rem] object-cover"
                     loading="eager"
                   />

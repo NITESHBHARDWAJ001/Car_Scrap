@@ -1,6 +1,6 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 
-// Leaflet is a heavy, below-the-fold dependency — keep it out of the initial bundle.
+// Leaflet is a heavy, below-the-fold dependency and needs `window`, so it only loads in the browser.
 const ServiceAreaMap = lazy(() => import('./ServiceAreaMap'));
 
 function MapSkeleton({ height, className }) {
@@ -13,8 +13,14 @@ function MapSkeleton({ height, className }) {
 }
 
 export default function LazyServiceAreaMap(props) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  const skeleton = <MapSkeleton height={props.height ?? 420} className={props.className ?? ''} />;
+  if (!mounted) return skeleton;
+
   return (
-    <Suspense fallback={<MapSkeleton height={props.height ?? 420} className={props.className ?? ''} />}>
+    <Suspense fallback={skeleton}>
       <ServiceAreaMap {...props} />
     </Suspense>
   );

@@ -4,6 +4,9 @@ import { FiArrowRight } from 'react-icons/fi';
 import AnimatedSection from './AnimatedSection';
 import SectionHeading from './SectionHeading';
 import { services } from '../data/siteContent';
+import { SITE } from '../data/site';
+import { Link as RouterLink } from 'react-router-dom';
+import { servicePages } from '../data/servicePages';
 
 export default function Services() {
   return (
@@ -29,7 +32,7 @@ export default function Services() {
                   <div className={`relative overflow-hidden rounded-[1.6rem] ${isReversed ? 'lg:[direction:ltr]' : ''}`}>
                     <img
                       src={service.image}
-                      alt={service.title}
+                      alt={`${service.title} pickup and cash offer in Ontario`}
                       className="h-[260px] w-full object-cover transition duration-700 hover:scale-105 sm:h-[340px]"
                       loading="lazy"
                     />
@@ -48,12 +51,17 @@ export default function Services() {
 
                     <div className="mt-7 flex flex-wrap gap-4">
                       <a
-                        href="tel:+14165550198"
+                        href={SITE.phoneHref}
                         className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-blue to-brand-navy px-6 py-3 text-sm font-semibold text-white shadow-premium transition hover:scale-[1.02]"
                       >
                         Call Now
                         <FiArrowRight />
                       </a>
+                      {servicePages[index] && (
+                        <RouterLink to={`/${servicePages[index].slug}`} className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-900 transition hover:border-brand-blue hover:text-brand-blue">
+                          {servicePages[index].name} details
+                        </RouterLink>
+                      )}
                       <Link
                         to="contact"
                         smooth

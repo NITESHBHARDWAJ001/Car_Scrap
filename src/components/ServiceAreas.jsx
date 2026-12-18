@@ -1,7 +1,9 @@
 import AnimatedSection from './AnimatedSection';
 import SectionHeading from './SectionHeading';
 import ServiceAreaMap from './LazyServiceAreaMap';
+import { Link } from 'react-router-dom';
 import { serviceAreas } from '../data/siteContent';
+import { cities } from '../data/locations';
 
 export default function ServiceAreas() {
   return (
@@ -31,12 +33,21 @@ export default function ServiceAreas() {
             </div>
 
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-2">
-              {serviceAreas.map((area) => (
-                <div key={area} className="premium-card flex items-center justify-between rounded-[1.5rem] px-5 py-5 transition hover:-translate-y-1 hover:shadow-premium">
-                  <span className="text-base font-semibold text-slate-900">{area}</span>
-                  <span className="h-3 w-3 rounded-full bg-brand-green" />
-                </div>
-              ))}
+              {serviceAreas.map((area) => {
+                const city = cities.find((c) => c.name === area);
+                const card = (
+                  <>
+                    <span className="text-base font-semibold text-slate-900">{area}</span>
+                    <span className="h-3 w-3 rounded-full bg-brand-green" />
+                  </>
+                );
+                const cls = 'premium-card flex items-center justify-between rounded-[1.5rem] px-5 py-5 transition hover:-translate-y-1 hover:shadow-premium';
+                return city ? (
+                  <Link key={area} to={`/cash-for-cars/${city.slug}`} className={cls} title={`Cash for cars in ${area}`}>{card}</Link>
+                ) : (
+                  <div key={area} className={cls}>{card}</div>
+                );
+              })}
             </div>
           </div>
         </div>

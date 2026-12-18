@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-scroll';
+import { SITE } from '../data/site';
 
 export default function CTA() {
   return (
@@ -31,7 +32,7 @@ export default function CTA() {
                 Get Quote
               </Link>
               <a
-                href="tel:+14165550198"
+                href={SITE.phoneHref}
                 className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-8 py-4 text-sm font-bold text-white backdrop-blur-xl transition hover:bg-white/20"
               >
                 Call Now
