@@ -231,7 +231,7 @@ export const faqs = [
 
 export const contactDetails = [
   { label: 'Phone', value: '+1 (416) 555-0198', icon: FaPhoneAlt, href: 'tel:+14165550198' },
-  { label: 'Email', value: 'quotes@maplecash4cars.ca', icon: FaEnvelope, href: 'mailto:quotes@maplecash4cars.ca' },
+  { label: 'Email', value: 'quotes@maplecash4cars.com', icon: FaEnvelope, href: 'mailto:quotes@maplecash4cars.com' },
   { label: 'Location', value: 'Serving Ontario and nearby Canadian regions', icon: FaMapMarkerAlt },
   { label: 'Working Hours', value: 'Mon - Sun, 7:00 AM - 10:00 PM', icon: FaClock },
 ];
